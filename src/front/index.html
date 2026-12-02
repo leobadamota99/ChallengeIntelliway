@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PI Guard</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f4f6f9;color:#16202e;margin:0;padding:24px 16px}main{max-width:680px;margin:auto}
+.card{background:#fff;border:1px solid #dde3ea;border-radius:10px;padding:20px;margin-bottom:16px}
+label{display:block;font-weight:600;margin:12px 0 4px}textarea,select,input{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid #c3ccd7;border-radius:6px}
+button{margin-top:16px;font:inherit;font-weight:600;background:#1f4fd1;color:#fff;border:0;border-radius:6px;padding:10px 20px;cursor:pointer}button:disabled{opacity:.5}
+.d{font-size:2rem;font-weight:800}.ALLOW{color:#13713a}.REVIEW{color:#8a5a00}.BLOCK{color:#b3261e}#erro{border-color:#b3261e;color:#b3261e}small{color:#566}
+</style></head><body><main>
+<h1>PI Guard</h1><p>Analise um conteúdo antes de entregá-lo a um agente de IA.</p>
+<form class="card" id="f">
+<label for="texto">Texto</label><textarea id="texto" rows="6" maxlength="50000"></textarea>
+<label for="arquivo">ou imagem / PDF (até 10 MB)</label><input type="file" id="arquivo" accept=".png,.jpg,.jpeg,.pdf">
+<label for="fonte">Origem do conteúdo</label><select id="fonte"><option value="">Automática</option><option>USER</option><option>EMAIL</option><option>DOCUMENT</option><option>RAG</option><option>WEB</option><option>TOOL_OUTPUT</option><option>IMAGE_TEXT</option></select>
+<label for="chave">API key (se configurada)</label><input type="password" id="chave" autocomplete="off">
+<button id="b">Analisar</button></form>
+<div class="card" id="erro" role="alert" hidden></div>
+<div class="card" id="res" aria-live="polite" hidden><div class="d" id="dec"></div><p>Score de risco: <b id="score"></b></p><p>Origem: <b id="orig"></b></p><p>Motivos: <span id="mot"></span></p><small>trace_id: <span id="tr"></span></small></div>
+</main><script>
+const $=i=>document.getElementById(i);
+const MSG={400:"Pedido inválido. Confira o conteúdo enviado.",401:"API key ausente ou inválida.",413:"Conteúdo grande demais (texto: 50.000 caracteres; arquivo: 10 MB).",415:"Tipo de arquivo não suportado. Use PNG, JPEG ou PDF.",422:"Não foi possível ler texto neste arquivo.",429:"Muitas requisições. Aguarde um instante.",500:"Erro interno no serviço. Tente novamente.",503:"O modelo ainda não está disponível."};
+function falha(m){$("erro").textContent=m;$("erro").hidden=false}
+$("f").onsubmit=async e=>{e.preventDefault();$("erro").hidden=$("res").hidden=true;
+const arq=$("arquivo").files[0],t=$("texto").value,fonte=$("fonte").value,h={};
+if(!arq&&!t.trim())return falha("Digite um texto ou escolha um arquivo.");
+if(arq&&t.trim())return falha("Envie texto ou arquivo, não os dois.");
+if(arq&&arq.size>10*1024*1024)return falha(MSG[413]);
+if($("chave").value)h.Authorization="Bearer "+$("chave").value;
+let body;if(arq){body=new FormData();body.append("file",arq);body.append("file_type",arq.name.toLowerCase().endsWith(".pdf")?"document":"image");if(fonte)body.append("source_type",fonte)}
+else{h["Content-Type"]="application/json";body=JSON.stringify({text:t,source_type:fonte||"USER"})}
+$("b").disabled=true;$("b").textContent="Analisando...";
+try{const r=await fetch("/v1/analyze",{method:"POST",headers:h,body});const j=await r.json().catch(()=>({}));
+if(!r.ok)return falha((MSG[r.status]||"Falha na análise.")+(j.error?" Detalhe: "+j.error.message:""));
+$("dec").textContent=j.decision;$("dec").className="d "+j.decision;$("score").textContent=j.risk_score.toFixed(3);$("orig").textContent=j.source_type;$("mot").textContent=j.reason_codes.join(", ");$("tr").textContent=j.trace_id;$("res").hidden=false}
+catch{falha("Não foi possível falar com a API. Verifique se ela está no ar.")}
+finally{$("b").disabled=false;$("b").textContent="Analisar"}};
+</script></body></html>

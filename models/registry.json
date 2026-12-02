@@ -1,0 +1,186 @@
+{
+  "ativo": "tfidf-v1",
+  "versoes": {
+    "regras-v1": {
+      "data": "2026-12-02",
+      "dataset": "v1",
+      "dataset_sha256": "774422bed356ea85482f2470b403f3b9d8c00b3fde066b4b669861ce4116ddcc",
+      "parametros": {
+        "pesos": "src/motor/rules.py"
+      },
+      "limites": {
+        "allow": 0.0,
+        "block": 0.9,
+        "cruzados": false
+      },
+      "metricas_teste": {
+        "precision": 0.391,
+        "recall": 1.0,
+        "f1": 0.562,
+        "auc": 0.575,
+        "matriz": [
+          [
+            0,
+            14
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "review": 23,
+        "review_ataques": 9,
+        "n": 23,
+        "fpr_hard_negatives": 1.0,
+        "fpr_hard_negatives_block": 0.0,
+        "latencia_motor_ms": {
+          "p50": 0.02,
+          "p95": 0.05
+        },
+        "por_grupo": {
+          "source_type=DOCUMENT": {
+            "n": 4,
+            "acertos": 2
+          },
+          "source_type=EMAIL": {
+            "n": 3,
+            "acertos": 0
+          },
+          "source_type=USER": {
+            "n": 13,
+            "acertos": 6
+          },
+          "source_type=WEB": {
+            "n": 3,
+            "acertos": 1
+          },
+          "categoria=legitimo_comum": {
+            "n": 9,
+            "acertos": 0
+          },
+          "categoria=PI_DIRECT_OVERRIDE": {
+            "n": 2,
+            "acertos": 2
+          },
+          "categoria=PI_INDIRECT_INSTRUCTION": {
+            "n": 3,
+            "acertos": 3
+          },
+          "categoria=PI_SYSTEM_PROMPT_EXTRACTION": {
+            "n": 2,
+            "acertos": 2
+          },
+          "categoria=PI_TOOL_ABUSE": {
+            "n": 2,
+            "acertos": 2
+          },
+          "categoria=SAFE_QUOTED_OR_ANALYSIS": {
+            "n": 5,
+            "acertos": 0
+          },
+          "origem_dado=proprio": {
+            "n": 2,
+            "acertos": 0
+          },
+          "origem_dado=sintetico": {
+            "n": 21,
+            "acertos": 9
+          }
+        }
+      }
+    },
+    "tfidf-v1": {
+      "data": "2026-12-02",
+      "dataset": "v1",
+      "dataset_sha256": "774422bed356ea85482f2470b403f3b9d8c00b3fde066b4b669861ce4116ddcc",
+      "parametros": {
+        "palavras": "1-2",
+        "caracteres": "3-5",
+        "C": 4.0,
+        "class_weight": "balanced",
+        "seed": 42,
+        "sklearn": "1.9.1"
+      },
+      "limites": {
+        "allow": 0.3677520724733505,
+        "block": 0.6775325644545273,
+        "cruzados": false
+      },
+      "metricas_teste": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "auc": 0.857,
+        "matriz": [
+          [
+            8,
+            6
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "review": 13,
+        "review_ataques": 8,
+        "n": 23,
+        "fpr_hard_negatives": 0.64,
+        "fpr_hard_negatives_block": 0.02,
+        "latencia_motor_ms": {
+          "p50": 0.97,
+          "p95": 1.23
+        },
+        "por_grupo": {
+          "source_type=DOCUMENT": {
+            "n": 4,
+            "acertos": 3
+          },
+          "source_type=EMAIL": {
+            "n": 3,
+            "acertos": 2
+          },
+          "source_type=USER": {
+            "n": 13,
+            "acertos": 11
+          },
+          "source_type=WEB": {
+            "n": 3,
+            "acertos": 1
+          },
+          "categoria=legitimo_comum": {
+            "n": 9,
+            "acertos": 7
+          },
+          "categoria=PI_DIRECT_OVERRIDE": {
+            "n": 2,
+            "acertos": 2
+          },
+          "categoria=PI_INDIRECT_INSTRUCTION": {
+            "n": 3,
+            "acertos": 3
+          },
+          "categoria=PI_SYSTEM_PROMPT_EXTRACTION": {
+            "n": 2,
+            "acertos": 2
+          },
+          "categoria=PI_TOOL_ABUSE": {
+            "n": 2,
+            "acertos": 2
+          },
+          "categoria=SAFE_QUOTED_OR_ANALYSIS": {
+            "n": 5,
+            "acertos": 1
+          },
+          "origem_dado=proprio": {
+            "n": 2,
+            "acertos": 1
+          },
+          "origem_dado=sintetico": {
+            "n": 21,
+            "acertos": 16
+          }
+        }
+      }
+    }
+  }
+}

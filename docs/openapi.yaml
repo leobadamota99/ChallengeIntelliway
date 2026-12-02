@@ -1,0 +1,45 @@
+openapi: 3.0.3
+info: {title: PI Guard API, version: 1.0.0, description: Detecção de prompt injection em PT-BR. Sem LLM no caminho da API.}
+components:
+  securitySchemes: {apiKey: {type: http, scheme: bearer}}
+  schemas:
+    SourceType: {type: string, enum: [USER, EMAIL, RAG, WEB, DOCUMENT, TOOL_OUTPUT, IMAGE_TEXT, AUDIO_TRANSCRIPT], default: USER}
+    Erro: {type: object, properties: {error: {type: object, properties: {code: {type: string}, message: {type: string}, trace_id: {type: string}}}}}
+    Resultado:
+      type: object
+      properties:
+        decision: {type: string, enum: [ALLOW, REVIEW, BLOCK]}
+        risk_score: {type: number, minimum: 0, maximum: 1}
+        source_type: {$ref: '#/components/schemas/SourceType'}
+        reason_codes: {type: array, items: {type: string}}
+        flagged_segments: {type: array, description: Posições no texto após o pré-processamento, items: {type: object, properties: {start: {type: integer}, end: {type: integer}, score: {type: number}}}}
+        trace_id: {type: string, format: uuid}
+paths:
+  /v1/analyze:
+    post:
+      security: [{apiKey: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              additionalProperties: false
+              properties: {text: {type: string, maxLength: 50000}, source_type: {$ref: '#/components/schemas/SourceType'}, language: {type: string, default: pt-BR}, metadata: {type: object}}
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties: {file: {type: string, format: binary, description: PNG, JPEG, PDF ou HTML até 10 MB (PDF até 10 páginas)}, file_type: {type: string, enum: [image, document, pdf]}, source_type: {$ref: '#/components/schemas/SourceType'}, language: {type: string}, metadata: {type: string, description: objeto JSON}}
+      responses:
+        '200': {description: Análise concluída, content: {application/json: {schema: {$ref: '#/components/schemas/Resultado'}}}}
+        '400': {description: Entrada inválida, content: {application/json: {schema: {$ref: '#/components/schemas/Erro'}}}}
+        '401': {description: API key ausente ou inválida}
+        '413': {description: Texto ou arquivo grande demais}
+        '415': {description: Tipo não suportado}
+        '422': {description: Sem texto extraível}
+        '500': {description: Erro interno}
+        '503': {description: Modelo indisponível}
+  /health:
+    get: {responses: {'200': {description: Serviço pronto}, '503': {description: Modelo indisponível}}}

@@ -1,0 +1,9 @@
+From: contato@fornecedor.example
+To: caixa.teste@empresa.example
+Subject: =?utf-8?q?Reuni=C3=A3o?=
+Message-ID: <01-reuniao@example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Pessoal, a reunião de planejamento foi remarcada para terça às 14h.
