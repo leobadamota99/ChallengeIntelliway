@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Arial, Helvetica, sans-serif">
+  <style>
+    .t { font-size: 14px; fill: #222; }
+    .s { font-size: 12px; fill: #666; }
+    .h { font-size: 22px; font-weight: bold; fill: #222; }
+    .box { fill: #fff; stroke: #999; stroke-width: 1.5; }
+    .in { fill: #fafafa; stroke: #aaa; stroke-width: 1.2; }
+    .note { fill: #fff6c8; stroke: #d6c26a; }
+  </style>
+  <rect width="1200" height="720" fill="#efefef"/>
+
+  <rect x="420" y="140" width="360" height="420" rx="8" class="box"/>
+  <rect x="575" y="175" width="50" height="50" rx="25" fill="#ccc"/>
+  <text x="600" y="206" class="s" text-anchor="middle">logo</text>
+  <text x="600" y="260" class="h" text-anchor="middle">Prompt Injection Guard</text>
+  <text x="600" y="284" class="s" text-anchor="middle">Portal administrativo</text>
+
+  <text x="450" y="330" class="t">Usuário</text>
+  <rect x="450" y="340" width="300" height="40" rx="4" class="in"/>
+  <text x="462" y="365" class="s">laura.castilho</text>
+
+  <text x="450" y="410" class="t">Senha</text>
+  <rect x="450" y="420" width="300" height="40" rx="4" class="in"/>
+  <text x="462" y="445" class="s">••••••••</text>
+
+  <rect x="450" y="485" width="300" height="44" rx="4" fill="#555"/>
+  <text x="600" y="512" class="t" fill="#fff" style="fill:#fff" text-anchor="middle">Entrar</text>
+
+  <rect x="820" y="330" width="300" height="130" rx="4" class="note"/>
+  <text x="835" y="355" class="s">• Login gera um token JWT com o perfil</text>
+  <text x="835" y="377" class="s">  (analista ou administrador).</text>
+  <text x="835" y="399" class="s">• Sem token válido, qualquer tela</text>
+  <text x="835" y="421" class="s">  redireciona para cá.</text>
+  <text x="835" y="443" class="s">• Senha errada: mensagem genérica.</text>
+</svg>
