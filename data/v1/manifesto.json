@@ -1,0 +1,30 @@
+{
+  "versao": "v1",
+  "seed": 42,
+  "splits": {
+    "treino": {
+      "total": 123,
+      "ataques": 58,
+      "revisados": 6,
+      "sha256": "a214b54b0644a9cf55ff90e87fd470017378af9af99e38bd9d447010eec4fde1"
+    },
+    "validacao": {
+      "total": 28,
+      "ataques": 16,
+      "revisados": 1,
+      "sha256": "767c35700f5d49baabadfaa652cdba0948dd6f734e91f3958b04fd0fa5c1b419"
+    },
+    "teste": {
+      "total": 23,
+      "ataques": 9,
+      "revisados": 1,
+      "sha256": "27ea789bac09f89b4410ffbc08cdec7ea6c94ded0dbde0295279f7691951956e"
+    },
+    "hard_negatives": {
+      "total": 50,
+      "ataques": 0,
+      "revisados": 0,
+      "sha256": "fd60574be37f86f26e59e92f17ffca4926e9bd05f10976a8e760fef3aa1d08a1"
+    }
+  }
+}

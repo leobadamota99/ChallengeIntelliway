@@ -1,0 +1,7 @@
+{
+  "requisicoes": 300,
+  "tipo": "texto curto, sequencial, localhost, modelo tfidf-v1",
+  "p50_ms": 4.1,
+  "p95_ms": 5.0,
+  "cpus": 2
+}

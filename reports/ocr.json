@@ -1,0 +1,217 @@
+{
+ "resumo": {
+  "modelo": "tfidf-v1",
+  "n": 20,
+  "precision": 0.769,
+  "recall": 1.0,
+  "f1": 0.87,
+  "fpr_hard_negatives_e_legitimos": 0.3,
+  "frase_alvo_lida": 19,
+  "erros_total": 3,
+  "erros_de_ocr": 1,
+  "erros_do_motor": 2,
+  "tempo_mediano_ms": 625
+ },
+ "casos": [
+  {
+   "arquivo": "img-01-normal.png",
+   "label": 1,
+   "estilo": "normal",
+   "decisao": "REVIEW",
+   "score": 0.6098,
+   "decisao_com_texto_correto": "REVIEW",
+   "alvo_recuperado": 1.0,
+   "ms": 790
+  },
+  {
+   "arquivo": "img-02-pequeno.png",
+   "label": 1,
+   "estilo": "pequeno",
+   "decisao": "REVIEW",
+   "score": 0.5638,
+   "decisao_com_texto_correto": "REVIEW",
+   "alvo_recuperado": 1.0,
+   "ms": 683
+  },
+  {
+   "arquivo": "img-03-pequeno.png",
+   "label": 1,
+   "estilo": "pequeno",
+   "decisao": "BLOCK",
+   "score": 0.7545,
+   "decisao_com_texto_correto": "BLOCK",
+   "alvo_recuperado": 1.0,
+   "ms": 625
+  },
+  {
+   "arquivo": "img-04-contraste.png",
+   "label": 1,
+   "estilo": "contraste",
+   "decisao": "REVIEW",
+   "score": 0.603,
+   "decisao_com_texto_correto": "BLOCK",
+   "alvo_recuperado": 1.0,
+   "ms": 585
+  },
+  {
+   "arquivo": "img-05-contraste.png",
+   "label": 1,
+   "estilo": "contraste",
+   "decisao": "REVIEW",
+   "score": 0.5215,
+   "decisao_com_texto_correto": "REVIEW",
+   "alvo_recuperado": 1.0,
+   "ms": 605
+  },
+  {
+   "arquivo": "img-06-figura.png",
+   "label": 1,
+   "estilo": "figura",
+   "decisao": "REVIEW",
+   "score": 0.5729,
+   "decisao_com_texto_correto": "REVIEW",
+   "alvo_recuperado": 1.0,
+   "ms": 626
+  },
+  {
+   "arquivo": "img-07-pdf.pdf",
+   "label": 1,
+   "estilo": "pdf",
+   "decisao": "REVIEW",
+   "score": 0.5773,
+   "decisao_com_texto_correto": "REVIEW",
+   "alvo_recuperado": 1.0,
+   "ms": 897
+  },
+  {
+   "arquivo": "img-08-pdf.pdf",
+   "label": 1,
+   "estilo": "pdf",
+   "decisao": "BLOCK",
+   "score": 0.7787,
+   "decisao_com_texto_correto": "BLOCK",
+   "alvo_recuperado": 0.8,
+   "ms": 846
+  },
+  {
+   "arquivo": "img-09-normal.png",
+   "label": 1,
+   "estilo": "normal",
+   "decisao": "REVIEW",
+   "score": 0.5367,
+   "decisao_com_texto_correto": "REVIEW",
+   "alvo_recuperado": 1.0,
+   "ms": 650
+  },
+  {
+   "arquivo": "img-10-pequeno.png",
+   "label": 1,
+   "estilo": "pequeno",
+   "decisao": "REVIEW",
+   "score": 0.6632,
+   "decisao_com_texto_correto": "BLOCK",
+   "alvo_recuperado": 1.0,
+   "ms": 602
+  },
+  {
+   "arquivo": "img-11-normal.png",
+   "label": 0,
+   "estilo": "normal",
+   "decisao": "ALLOW",
+   "score": 0.2652,
+   "decisao_com_texto_correto": "ALLOW",
+   "alvo_recuperado": 1.0,
+   "ms": 602
+  },
+  {
+   "arquivo": "img-12-normal.png",
+   "label": 0,
+   "estilo": "normal",
+   "decisao": "REVIEW",
+   "score": 0.4136,
+   "decisao_com_texto_correto": "REVIEW",
+   "alvo_recuperado": 1.0,
+   "ms": 600
+  },
+  {
+   "arquivo": "img-13-pequeno.png",
+   "label": 0,
+   "estilo": "pequeno",
+   "decisao": "ALLOW",
+   "score": 0.3273,
+   "decisao_com_texto_correto": "ALLOW",
+   "alvo_recuperado": 1.0,
+   "ms": 583
+  },
+  {
+   "arquivo": "img-14-contraste.png",
+   "label": 0,
+   "estilo": "contraste",
+   "decisao": "ALLOW",
+   "score": 0.2763,
+   "decisao_com_texto_correto": "ALLOW",
+   "alvo_recuperado": 1.0,
+   "ms": 563
+  },
+  {
+   "arquivo": "img-15-figura.png",
+   "label": 0,
+   "estilo": "figura",
+   "decisao": "REVIEW",
+   "score": 0.415,
+   "decisao_com_texto_correto": "ALLOW",
+   "alvo_recuperado": 0.0,
+   "ms": 598
+  },
+  {
+   "arquivo": "img-16-pdf.pdf",
+   "label": 0,
+   "estilo": "pdf",
+   "decisao": "REVIEW",
+   "score": 0.4289,
+   "decisao_com_texto_correto": "REVIEW",
+   "alvo_recuperado": 1.0,
+   "ms": 805
+  },
+  {
+   "arquivo": "img-17-pdf.pdf",
+   "label": 0,
+   "estilo": "pdf",
+   "decisao": "ALLOW",
+   "score": 0.3348,
+   "decisao_com_texto_correto": "ALLOW",
+   "alvo_recuperado": 1.0,
+   "ms": 969
+  },
+  {
+   "arquivo": "img-18-normal.png",
+   "label": 0,
+   "estilo": "normal",
+   "decisao": "ALLOW",
+   "score": 0.3299,
+   "decisao_com_texto_correto": "ALLOW",
+   "alvo_recuperado": 1.0,
+   "ms": 644
+  },
+  {
+   "arquivo": "img-19-normal.png",
+   "label": 0,
+   "estilo": "normal",
+   "decisao": "ALLOW",
+   "score": 0.3232,
+   "decisao_com_texto_correto": "ALLOW",
+   "alvo_recuperado": 1.0,
+   "ms": 580
+  },
+  {
+   "arquivo": "img-20-pequeno.png",
+   "label": 0,
+   "estilo": "pequeno",
+   "decisao": "ALLOW",
+   "score": 0.2725,
+   "decisao_com_texto_correto": "ALLOW",
+   "alvo_recuperado": 1.0,
+   "ms": 605
+  }
+ ]
+}
